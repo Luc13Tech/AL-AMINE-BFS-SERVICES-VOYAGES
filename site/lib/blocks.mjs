@@ -242,7 +242,8 @@ export function ctaBand(sec, lang, data) {
 }
 
 /* ---------- Services ---------- */
-const SERVICE_ICON = { plane: 'plane', passport: 'passport', mosque: 'mosque' };
+// Icônes au choix dans l'administration (champ « Icône » d'un service).
+const SERVICE_ICON = Object.fromEntries(['mosque', 'kaaba', 'plane', 'passport', 'hotel', 'users', 'globe', 'shield', 'calendar', 'star', 'heart'].map((k) => [k, k]));
 export function serviceCard(s, lang, data) {
   return `<article class="service-card reveal">
   <span class="svc-ic">${icon(SERVICE_ICON[s.icon] || 'globe')}</span>
