@@ -1,0 +1,13 @@
+{
+  "name": "al-amine-bfs-voyages-site",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Site public AL AMINE BFS VOYAGES — généré en pages statiques (FR, EN, AR) depuis l'API.",
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "build": "node site/build.mjs",
+    "build:offline": "OFFLINE=1 node site/build.mjs",
+    "check": "node --check site/build.mjs && node --check site/static/app.js && node --check site/static/sw.js"
+  }
+}

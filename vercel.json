@@ -1,0 +1,170 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node site/build.mjs",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "(?i)^\\s*ar.*"
+        }
+      ],
+      "destination": "/ar/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "(?i)^\\s*en.*"
+        }
+      ],
+      "destination": "/en/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "destination": "/fr/",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "destination": "/fr/",
+      "permanent": true
+    },
+    {
+      "source": "/omra(\\.html|/)?",
+      "destination": "/fr/oumra/",
+      "permanent": true
+    },
+    {
+      "source": "/oumra(\\.html|/)?",
+      "destination": "/fr/oumra/",
+      "permanent": true
+    },
+    {
+      "source": "/hajj(\\.html|/)?",
+      "destination": "/fr/hajj/",
+      "permanent": true
+    },
+    {
+      "source": "/services(\\.html|/)?",
+      "destination": "/fr/services/",
+      "permanent": true
+    },
+    {
+      "source": "/agence(\\.html|/)?",
+      "destination": "/fr/agence/",
+      "permanent": true
+    },
+    {
+      "source": "/contact(\\.html|/)?",
+      "destination": "/fr/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/photos(\\.html|/)?",
+      "destination": "/fr/photos/",
+      "permanent": true
+    },
+    {
+      "source": "/videos(\\.html|/)?",
+      "destination": "/fr/videos/",
+      "permanent": true
+    },
+    {
+      "source": "/mentions-legales(\\.html|/)?",
+      "destination": "/fr/mentions-legales/",
+      "permanent": true
+    },
+    {
+      "source": "/evenements(\\.html|/)?",
+      "destination": "/fr/evenements/",
+      "permanent": true
+    },
+    {
+      "source": "/offres(\\.html|/)?",
+      "destination": "/fr/offres/",
+      "permanent": true
+    },
+    {
+      "source": "/suivi(\\.html|/)?",
+      "destination": "/fr/suivi/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/static/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ]
+}
